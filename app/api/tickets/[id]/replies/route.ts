@@ -12,11 +12,52 @@ import {
 
 export const dynamic = "force-dynamic";
 
+const EMAIL_WARNING =
+  "Reply saved, but the email notification could not be sent.";
+
 function errorResponse(message: string, status: number) {
   return NextResponse.json(
     { error: message },
     { status, headers: NO_STORE_HEADERS },
   );
+}
+
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const { id } = await params;
+  const ticketId = Number(id);
+
+  if (!/^\d+$/.test(id) || !Number.isSafeInteger(ticketId)) {
+    return errorResponse("Ticket not found", 404);
+  }
+
+  try {
+    const supabase = createSupabaseServerClient();
+    const { data, error } = await supabase
+      .from("replies")
+      .select(REPLY_COLUMNS)
+      .eq("ticket_id", ticketId)
+      .order("created_at", { ascending: true })
+      .order("id", { ascending: true });
+
+    if (error) {
+      console.error(
+        `Failed to load replies for ticket ${id}:`,
+        error.message,
+        error.code,
+      );
+      return errorResponse("Could not load replies. Please try again.", 500);
+    }
+
+    return NextResponse.json((data ?? []) as Reply[], {
+      headers: NO_STORE_HEADERS,
+    });
+  } catch (error) {
+    console.error(`Failed to load replies for ticket ${id}:`, error);
+    return errorResponse("Could not load replies. Please try again.", 500);
+  }
 }
 
 export async function POST(
@@ -67,6 +108,7 @@ export async function POST(
     }
 
     const reply = data as Reply;
+    let emailWarning: string | null = null;
 
     // The reply is already saved; an email failure must not undo that.
     try {
@@ -75,6 +117,17 @@ export async function POST(
       console.error(
         `Failed to send answered email for ticket ${ticketId}:`,
         describeEmailError(emailError),
+      );
+      emailWarning = EMAIL_WARNING;
+    }
+
+    if (emailWarning) {
+      return NextResponse.json(
+        { ...reply, emailWarning },
+        {
+          status: 201,
+          headers: NO_STORE_HEADERS,
+        },
       );
     }
 

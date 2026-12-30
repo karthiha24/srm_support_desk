@@ -8,6 +8,12 @@ export type Ticket = {
   description: string;
   status: TicketStatus;
   priority: TicketPriority;
+  assigned_to: number | null;
+};
+
+export type User = {
+  id: number;
+  name: string;
 };
 
 export type Reply = {
