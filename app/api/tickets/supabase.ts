@@ -1,6 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 
-export const TICKET_COLUMNS = "id, title, description, status, priority";
+export const TICKET_COLUMNS =
+  "id, title, description, status, priority, assigned_to";
+
+export const USER_COLUMNS = "id, name";
 
 export const REPLY_COLUMNS = "id, ticket_id, body, created_at";
 

@@ -10,6 +10,7 @@ const tickets: Ticket[] = [
     description: "The printer will not print.",
     status: "In progress",
     priority: "Medium",
+    assigned_to: null,
   },
   {
     id: 2,
@@ -17,6 +18,7 @@ const tickets: Ticket[] = [
     description: "The chair is broken.",
     status: "Open",
     priority: "High",
+    assigned_to: null,
   },
   {
     id: 3,
@@ -24,6 +26,7 @@ const tickets: Ticket[] = [
     description: "The laptop cannot connect.",
     status: "Closed",
     priority: "Low",
+    assigned_to: null,
   },
 ];
 

@@ -70,12 +70,20 @@ export default function HomePage() {
             Report and track campus problems like WiFi, labs and facilities.
           </p>
         </div>
-        <Link
-          href="/tickets/new"
-          className="inline-flex shrink-0 items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-        >
-          New Ticket
-        </Link>
+        <div className="flex shrink-0 items-center gap-4">
+          <Link
+            href="/settings"
+            className="text-sm font-medium text-blue-700 hover:text-blue-900 hover:underline"
+          >
+            AI Settings
+          </Link>
+          <Link
+            href="/tickets/new"
+            className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            New Ticket
+          </Link>
+        </div>
       </header>
 
       <section
