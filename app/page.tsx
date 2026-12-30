@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { StatusBadge } from "@/components/status-badge";
+import { searchTickets } from "@/lib/search";
 import type { Ticket } from "@/lib/tickets";
 
 const STATUS_OPTIONS = ["All", "Open", "In progress", "Closed"] as const;
@@ -56,14 +57,7 @@ export default function HomePage() {
     };
   }, []);
 
-  const query = search.trim().toLowerCase();
-  const filteredTickets = tickets.filter((ticket) => {
-    const matchesTitle = ticket.title.toLowerCase().includes(query);
-    const matchesStatus =
-      statusFilter === "All" || ticket.status === statusFilter;
-
-    return matchesTitle && matchesStatus;
-  });
+  const filteredTickets = searchTickets(tickets, search, statusFilter);
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">
